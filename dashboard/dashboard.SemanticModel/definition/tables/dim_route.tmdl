@@ -1,0 +1,58 @@
+table dim_route
+	lineageTag: 8ed33ac0-14e0-4d6c-a25b-e78d4a2f4d4e
+
+	column route_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9a8a3ec-b0a2-4057-8977-7d59b3924010
+		summarizeBy: none
+		sourceColumn: route_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column route
+		dataType: string
+		lineageTag: 18cd1670-3507-480d-8050-d0785b772746
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_location
+		dataType: string
+		lineageTag: 8542c2ac-bc77-4b9a-bf79-f1e99824cb5d
+		summarizeBy: none
+		sourceColumn: origin_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_location
+		dataType: string
+		lineageTag: f78f7da4-1d9e-413f-9177-3951d5966afd
+		summarizeBy: none
+		sourceColumn: destination_location
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_route = m
+		mode: import
+		queryGroup: Dimentions
+		source =
+				let
+				    Source = stg_delivery_trip,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"route", "origin_location", "destination_location"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"route", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "Index", 0, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "route_key"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"route_key", "route", "origin_location", "destination_location"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

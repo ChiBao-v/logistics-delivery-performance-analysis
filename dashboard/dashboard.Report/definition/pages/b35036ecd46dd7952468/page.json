@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b35036ecd46dd7952468",
+  "displayName": "Khách hàng & Tuyến",
+  "displayOption": "FitToWidth",
+  "height": 1100,
+  "width": 1440
+}

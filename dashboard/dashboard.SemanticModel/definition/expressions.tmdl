@@ -1,0 +1,14 @@
+expression stg_delivery_trip =
+		let
+		    Source = Csv.Document(File.Contents("D:\Documents\Projects\logistics-delivery-performance-analysis\data\powerbi\delivery_trip_flat.csv"),[Delimiter=",", Columns=38, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Use First Row as Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Change Type" = Table.TransformColumnTypes(#"Use First Row as Headers",{{"booking_id", type text}, {"booking_date", type datetime}, {"supplier_name", type text}, {"customer_name", type text}, {"vehicle_type", type text}, {"route", type text}, {"origin_location", type text}, {"destination_location", type text}, {"shipment_type", type text}, {"material_shipped", type text}, {"route_type", type text}, {"transportation_distance_km", type number}, {"distance_band", type text}, {"distance_band_order", Int64.Type}, {"analysis_distance_valid", Int64.Type}, {"planned_eta", type datetime}, {"actual_eta", type datetime}, {"trip_start_date", type datetime}, {"planned_lead_hours", type number}, {"lead_time_band", type text}, {"lead_time_band_order", Int64.Type}, {"required_transit_hours", type number}, {"eta_feasibility", type text}, {"expected_delay_rate", type number}, {"delivery_variance_hours", type number}, {"delay_hours", type number}, {"is_delayed", Int64.Type}, {"is_ontime", Int64.Type}, {"is_severe_delay", Int64.Type}, {"delivery_status", type text}, {"delay_level", type text}, {"delay_level_order", Int64.Type}, {"valid_kpi_timeline", Int64.Type}, {"invalid_timeline", Int64.Type}, {"kpi_eligibility_reason", type text}, {"vehicle_type_known", Int64.Type}, {"distance_available", Int64.Type}, {"distance_time_inconsistent", Int64.Type}})
+		in
+		    #"Change Type"
+	lineageTag: 4db310f8-c2bb-45df-bc43-823b0b7754d0
+	queryGroup: Staging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

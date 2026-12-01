@@ -1,0 +1,25 @@
+table meta_refresh
+	lineageTag: 124fa51a-a1ae-4d83-9052-ad0d91df7a44
+
+	column last_refresh
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 82b4c361-44f2-4f49-b3b0-48a6d834d946
+		summarizeBy: none
+		sourceColumn: last_refresh
+
+		annotation SummarizationSetBy = Automatic
+
+	partition meta_refresh = m
+		mode: import
+		queryGroup: Staging
+		source =
+				let
+				    Source = #table(type table [last_refresh = datetime], {{ DateTime.LocalNow() }})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

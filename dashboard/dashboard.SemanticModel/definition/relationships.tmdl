@@ -1,0 +1,20 @@
+relationship AutoDetected_000e7850-0d5c-4ef1-bc07-05a35c90bd3a
+	fromColumn: fact_delivery_trip.'dim_supplier.supplier_key'
+	toColumn: dim_supplier.supplier_key
+
+relationship AutoDetected_0fd8a97f-f31f-4510-a1da-7bbec8bb503d
+	fromColumn: fact_delivery_trip.'dim_customer.customer_key'
+	toColumn: dim_customer.customer_key
+
+relationship AutoDetected_4d49541d-52a8-4c88-8e26-8163098c3b98
+	fromColumn: fact_delivery_trip.'dim_vehicle_type.vehicle_type_key'
+	toColumn: dim_vehicle_type.vehicle_type_key
+
+relationship AutoDetected_d660755b-d2dc-48f9-a86c-cc6090ecc389
+	fromColumn: fact_delivery_trip.'dim_route.route_key'
+	toColumn: dim_route.route_key
+
+relationship fact_delivery_trip_booking_date_key_dim_date_date_key
+	fromColumn: fact_delivery_trip.booking_date_key
+	toColumn: dim_date.date_key
+

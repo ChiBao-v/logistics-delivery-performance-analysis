@@ -1,0 +1,139 @@
+table dim_date
+	lineageTag: 5a9052c5-59dc-42fc-aff0-0babda4ddc07
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isHidden
+		isKey
+		formatString: Long Date
+		lineageTag: ac09d2a6-c03c-4689-a435-067adbfbe35f
+		summarizeBy: none
+		sourceColumn: date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 615d3983-c4bc-4952-88a0-783247c01cc9
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 3027a727-cf9c-4f50-b94b-fe1be9380465
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 051efa7c-9ca2-4e3a-8c8d-10737d07b11e
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: dee14b42-2f45-46c7-bc50-861bf0776414
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd6d09a6-4234-4267-ad04-7f9d49380a71
+		summarizeBy: sum
+		sourceColumn: year_month_num
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_label
+		dataType: string
+		lineageTag: 91932c63-06fe-4f2f-8447-31993a505538
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: year_month_num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 409af562-c9ba-46fd-a59e-fc93573c71bd
+		summarizeBy: sum
+		sourceColumn: weekday_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_name
+		dataType: string
+		lineageTag: c0a952e4-6159-4beb-bd0a-282f7863f810
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday_num
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b9825d8-d5a2-4a0d-9e61-d599b4436986
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		queryGroup: Dimentions
+		source =
+				let
+				    MinDate = Date.StartOfYear(Date.From(List.Min(stg_delivery_trip[booking_date]))),
+				    MaxDate = Date.EndOfYear(Date.From(List.Max(stg_delivery_trip[booking_date]))),
+				    DayCount = Duration.Days(MaxDate - MinDate) + 1,
+				    Dates = List.Dates(MinDate, DayCount, #duration(1, 0, 0, 0)),
+				    Base = Table.FromList(Dates, Splitter.SplitByNothing(), {"date_key"}),
+				    Typed = Table.TransformColumnTypes(Base, {{"date_key", type date}}),
+				    AddYear = Table.AddColumn(Typed, "year", each Date.Year([date_key]), Int64.Type),
+				    AddQuarter = Table.AddColumn(AddYear, "quarter", each "Q" & Text.From(Date.QuarterOfYear([date_key])), type text),
+				    AddMonthNum = Table.AddColumn(AddQuarter, "month_num", each Date.Month([date_key]), Int64.Type),
+				    AddYearMonth = Table.AddColumn(AddMonthNum, "year_month",
+				        each Date.ToText([date_key], [Format = "yyyy-MM", Culture = "en-US"]), type text),
+				    AddYearMonthNum = Table.AddColumn(AddYearMonth, "year_month_num", each [year] * 100 + [month_num], Int64.Type),
+				    AddMonthLabel = Table.AddColumn(AddYearMonthNum, "month_label",
+				        each Date.ToText([date_key], [Format = "MMM yyyy", Culture = "en-US"]), type text),
+				    AddWeekdayNum = Table.AddColumn(AddMonthLabel, "weekday_num",
+				        each Date.DayOfWeek([date_key], Day.Monday) + 1, Int64.Type),
+				    AddWeekdayName = Table.AddColumn(AddWeekdayNum, "weekday_name",
+				        each Date.DayOfWeekName([date_key], "en-US"), type text),
+				    AddWeekend = Table.AddColumn(AddWeekdayName, "is_weekend",
+				        each if [weekday_num] >= 6 then 1 else 0, Int64.Type)
+				in
+				    AddWeekend
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

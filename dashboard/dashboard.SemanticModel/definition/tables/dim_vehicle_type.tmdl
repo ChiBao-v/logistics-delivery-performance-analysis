@@ -1,0 +1,42 @@
+table dim_vehicle_type
+	lineageTag: 5266dfa6-ff88-480e-8dd7-f071122e99a7
+
+	column vehicle_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 82ec8462-b5c5-4ab5-9a59-b8aecb98ae4e
+		summarizeBy: none
+		sourceColumn: vehicle_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type
+		dataType: string
+		lineageTag: 9c3e5a0e-aa44-4d12-8129-12f4c3c1d3e5
+		summarizeBy: none
+		sourceColumn: vehicle_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vehicle_type = m
+		mode: import
+		queryGroup: Dimentions
+		source =
+				let
+				    Source = stg_delivery_trip,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"vehicle_type"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"vehicle_type", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "Index", 0, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "vehicle_type_key"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"vehicle_type_key", "vehicle_type"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "322330fc6912e2437fdc",
+  "position": {
+    "x": 1025,
+    "y": 283.33333333333337,
+    "z": 6000,
+    "height": 340,
+    "width": 391.66666666666669,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario Reference"
+                    }
+                  },
+                  "Property": "Kịch bản (giảm 20%)"
+                }
+              },
+              "queryRef": "Scenario Reference.Kịch bản (giảm 20%)",
+              "nativeQueryRef": "Kịch bản (giảm 20%)",
+              "displayName": "Kịch bản (giảm 20%)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario Reference"
+                    }
+                  },
+                  "Property": "Tỷ lệ trễ sau"
+                }
+              },
+              "queryRef": "Scenario Reference.Tỷ lệ trễ sau",
+              "nativeQueryRef": "Tỷ lệ trễ sau",
+              "displayName": "Tỷ lệ trễ sau"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario Reference"
+                    }
+                  },
+                  "Property": "Giảm (điểm %)"
+                }
+              },
+              "queryRef": "Scenario Reference.Giảm (điểm %)",
+              "nativeQueryRef": "Giảm (điểm %)",
+              "displayName": "Giảm (điểm %)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kết quả 4 kịch bản giảm 20% chuyến trễ'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

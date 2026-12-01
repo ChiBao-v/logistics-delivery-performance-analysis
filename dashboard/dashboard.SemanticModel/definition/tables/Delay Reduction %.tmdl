@@ -1,0 +1,22 @@
+table 'Delay Reduction %'
+	lineageTag: a4ff51f8-af05-4b88-9c3f-49f17264370b
+
+	measure 'Delay Reduction % Value' = SELECTEDVALUE ( 'Delay Reduction %'[Delay Reduction %], 0.2 )
+		formatString: 0%
+		lineageTag: e634b1d6-6d87-457a-b40f-9b8c741845b5
+
+	column 'Delay Reduction %'
+		formatString: 0%
+		lineageTag: c279068b-8574-4a61-8226-cea9b1560321
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Delay Reduction %' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 0.5, 0.05 )
+

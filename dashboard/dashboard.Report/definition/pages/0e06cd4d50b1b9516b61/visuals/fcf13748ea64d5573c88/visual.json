@@ -1,0 +1,202 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fcf13748ea64d5573c88",
+  "position": {
+    "x": 263.33333333333337,
+    "y": 646.66666666666674,
+    "z": 7000,
+    "height": 298.33333333333337,
+    "width": 776.66666666666674,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Action Block"
+                    }
+                  },
+                  "Property": "Vấn đề"
+                }
+              },
+              "queryRef": "Action Block.Vấn đề",
+              "nativeQueryRef": "Vấn đề",
+              "displayName": "Vấn đề"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Action Block"
+                    }
+                  },
+                  "Property": "Mức ảnh hưởng"
+                }
+              },
+              "queryRef": "Action Block.Mức ảnh hưởng",
+              "nativeQueryRef": "Mức ảnh hưởng",
+              "displayName": "Mức ảnh hưởng"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Action Block"
+                    }
+                  },
+                  "Property": "Người chịu trách nhiệm"
+                }
+              },
+              "queryRef": "Action Block.Người chịu trách nhiệm",
+              "nativeQueryRef": "Người chịu trách nhiệm",
+              "displayName": "Người chịu trách nhiệm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Action Block"
+                    }
+                  },
+                  "Property": "Hành động"
+                }
+              },
+              "queryRef": "Action Block.Hành động",
+              "nativeQueryRef": "Hành động",
+              "displayName": "Hành động"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Action Block"
+                    }
+                  },
+                  "Property": "Hạn"
+                }
+              },
+              "queryRef": "Action Block.Hạn",
+              "nativeQueryRef": "Hạn",
+              "displayName": "Hạn"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Action Block"
+                    }
+                  },
+                  "Property": "Trạng thái"
+                }
+              },
+              "queryRef": "Action Block.Trạng thái",
+              "nativeQueryRef": "Trạng thái",
+              "displayName": "Trạng thái"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8A5200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Action Block.Trạng thái"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kế hoạch hành động'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

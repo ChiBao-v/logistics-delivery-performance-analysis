@@ -1,0 +1,453 @@
+table fact_delivery_trip
+	lineageTag: 0a5769c9-b4ff-4312-b1d9-ed184015ca1d
+
+	column booking_id
+		dataType: string
+		lineageTag: be8c385c-901c-42b9-ac77-d9d88fc7b02f
+		summarizeBy: none
+		sourceColumn: booking_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column booking_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a9b071b7-6dfd-49b2-9e20-e794982c4d7c
+		summarizeBy: none
+		sourceColumn: booking_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_type
+		dataType: string
+		lineageTag: e5960214-753c-41f5-a237-e570070bca00
+		summarizeBy: none
+		sourceColumn: shipment_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column material_shipped
+		dataType: string
+		lineageTag: bcb728a7-5e46-4ac7-a353-88bdf233c570
+		summarizeBy: none
+		sourceColumn: material_shipped
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_type
+		dataType: string
+		lineageTag: 22fcd598-4187-4b1c-96f1-7b45d3da1ce7
+		summarizeBy: none
+		sourceColumn: route_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column transportation_distance_km
+		dataType: double
+		lineageTag: 9bcaa0b3-c59d-4e48-9d1d-3d78e93cda37
+		summarizeBy: sum
+		sourceColumn: transportation_distance_km
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column distance_band
+		dataType: string
+		lineageTag: 26f8fa89-4a2d-4d58-baf6-15e4f1a070b1
+		summarizeBy: none
+		sourceColumn: distance_band
+		sortByColumn: distance_band_order
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ecbcf652-4c20-470d-b141-60b643f7e1ea
+		summarizeBy: sum
+		sourceColumn: distance_band_order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column analysis_distance_valid
+		dataType: int64
+		formatString: 0
+		lineageTag: fb124486-ca2e-4917-85b7-e5933ef9e4c2
+		summarizeBy: none
+		sourceColumn: analysis_distance_valid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_eta
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e73a930c-549b-40cd-9f58-753780c72824
+		summarizeBy: none
+		sourceColumn: planned_eta
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_eta
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bda02900-7936-4675-b508-afdef550024a
+		summarizeBy: none
+		sourceColumn: actual_eta
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a9b0b1e8-11ca-4638-b2ae-042f7a3b4e31
+		summarizeBy: none
+		sourceColumn: trip_start_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_lead_hours
+		dataType: double
+		lineageTag: 2d11697c-f941-4f0f-af50-a1b5546cebe1
+		summarizeBy: sum
+		sourceColumn: planned_lead_hours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time_band
+		dataType: string
+		lineageTag: 0c0e4c6b-e46f-4784-8543-2dbd4366fa04
+		summarizeBy: none
+		sourceColumn: lead_time_band
+		sortByColumn: lead_time_band_order
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aa04847e-0b2b-48ee-bed7-85d9ee5ca60f
+		summarizeBy: sum
+		sourceColumn: lead_time_band_order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column required_transit_hours
+		dataType: double
+		lineageTag: 08c888c1-2840-41ce-bf38-e17c7ccdc291
+		summarizeBy: sum
+		sourceColumn: required_transit_hours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eta_feasibility
+		dataType: string
+		lineageTag: a6b07b50-80ba-43b6-88c7-3f22d3509203
+		summarizeBy: none
+		sourceColumn: eta_feasibility
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_delay_rate
+		dataType: double
+		isHidden
+		lineageTag: 64d2e9d8-96f4-47d5-aa9c-98ed9dcaec70
+		summarizeBy: sum
+		sourceColumn: expected_delay_rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivery_variance_hours
+		dataType: double
+		lineageTag: 03c5af2c-535f-47aa-8cca-102032a98cd9
+		summarizeBy: sum
+		sourceColumn: delivery_variance_hours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delay_hours
+		dataType: double
+		lineageTag: bb658d7e-db7f-443f-89f3-4f3f7b5d196f
+		summarizeBy: sum
+		sourceColumn: delay_hours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_delayed
+		dataType: int64
+		formatString: 0
+		lineageTag: 779bf5fb-2d0c-459a-bf78-b6f000381dc6
+		summarizeBy: none
+		sourceColumn: is_delayed
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column is_ontime
+		dataType: int64
+		formatString: 0
+		lineageTag: f01b391a-2b74-4798-b60a-c7682364e891
+		summarizeBy: none
+		sourceColumn: is_ontime
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column is_severe_delay
+		dataType: int64
+		formatString: 0
+		lineageTag: 3017687e-82f5-42e9-978c-5fa651c2b4ef
+		summarizeBy: none
+		sourceColumn: is_severe_delay
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column delivery_status
+		dataType: string
+		lineageTag: 0bfda236-1e9b-4f64-9eff-973ac069474a
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_level
+		dataType: string
+		lineageTag: 411e8f9b-b2a8-4c61-8923-d46ee74dd2a6
+		summarizeBy: none
+		sourceColumn: delay_level
+		sortByColumn: delay_level_order
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_level_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f93b1f55-3eda-4455-bf79-a31c8dcb17a9
+		summarizeBy: sum
+		sourceColumn: delay_level_order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_kpi_timeline
+		dataType: int64
+		formatString: 0
+		lineageTag: 46ce58b4-25ab-4a38-8581-71d9d26aa844
+		summarizeBy: none
+		sourceColumn: valid_kpi_timeline
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column invalid_timeline
+		dataType: int64
+		formatString: 0
+		lineageTag: cc37fb88-827e-4ad3-a3dc-26cfff278e28
+		summarizeBy: none
+		sourceColumn: invalid_timeline
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column kpi_eligibility_reason
+		dataType: string
+		lineageTag: 13e3aeae-7dff-4790-bec3-1907441ee679
+		summarizeBy: none
+		sourceColumn: kpi_eligibility_reason
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type_known
+		dataType: int64
+		formatString: 0
+		lineageTag: fe82e5ea-015c-422e-8fac-6e019f934905
+		summarizeBy: none
+		sourceColumn: vehicle_type_known
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column distance_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 5835a905-c876-4a59-9305-785625432e9a
+		summarizeBy: none
+		sourceColumn: distance_available
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column distance_time_inconsistent
+		dataType: int64
+		formatString: 0
+		lineageTag: c0b358c4-05b5-49cd-b9f1-5085b3e7a779
+		summarizeBy: none
+		sourceColumn: distance_time_inconsistent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'dim_supplier.supplier_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4ef2d5a-0c23-463a-9c50-76bca65e9192
+		summarizeBy: none
+		sourceColumn: dim_supplier.supplier_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dim_customer.customer_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5086a3ac-9c75-47e0-99ef-98eaba2d4778
+		summarizeBy: none
+		sourceColumn: dim_customer.customer_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dim_vehicle_type.vehicle_type_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9eb6296d-66c3-47b6-8e4b-472aa2c37365
+		summarizeBy: none
+		sourceColumn: dim_vehicle_type.vehicle_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dim_route.route_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 69a06fdf-6a40-4ce1-a330-ee4ecaa42bd7
+		summarizeBy: none
+		sourceColumn: dim_route.route_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column booking_date_key
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 98d91b02-2741-4b85-b974-dea0397a7835
+		summarizeBy: none
+		sourceColumn: booking_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fact_delivery_trip = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Source = stg_delivery_trip,
+				    #"Merged Queries" = Table.NestedJoin(Source, {"supplier_name"}, dim_supplier, {"supplier_name"}, "dim_supplier", JoinKind.LeftOuter),
+				    #"Expanded dim_supplier" = Table.ExpandTableColumn(#"Merged Queries", "dim_supplier", {"supplier_key"}, {"dim_supplier.supplier_key"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded dim_supplier", {"customer_name"}, dim_customer, {"customer_name"}, "dim_customer", JoinKind.LeftOuter),
+				    #"Expanded dim_customer" = Table.ExpandTableColumn(#"Merged Queries1", "dim_customer", {"customer_key"}, {"dim_customer.customer_key"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Expanded dim_customer", {"vehicle_type"}, dim_vehicle_type, {"vehicle_type"}, "dim_vehicle_type", JoinKind.LeftOuter),
+				    #"Expanded dim_vehicle_type" = Table.ExpandTableColumn(#"Merged Queries2", "dim_vehicle_type", {"vehicle_type_key"}, {"dim_vehicle_type.vehicle_type_key"}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Expanded dim_vehicle_type", {"route"}, dim_route, {"route"}, "dim_route", JoinKind.LeftOuter),
+				    #"Expanded dim_route" = Table.ExpandTableColumn(#"Merged Queries3", "dim_route", {"route_key"}, {"dim_route.route_key"}),
+				    #"Inserted Date" = Table.AddColumn(#"Expanded dim_route", "Date", each DateTime.Date([booking_date]), type date),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Date",{{"Date", "booking_date_key"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"booking_date_key", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"supplier_name", "customer_name", "vehicle_type", "route", "origin_location", "destination_location"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

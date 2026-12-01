@@ -1,0 +1,46 @@
+table 'Scenario Reference'
+	lineageTag: ad08ea42-fceb-4ba8-ae40-7277aa4af5b2
+
+	column 'Kịch bản (giảm 20%)'
+		lineageTag: 3f36946d-3940-402d-93e4-1ac12fb019e0
+		isNameInferred
+		sourceColumn: [Kịch bản (giảm 20%)]
+		sortByColumn: 'Thứ tự'
+
+	column 'Tỷ lệ trễ sau'
+		formatString: 0.00%
+		lineageTag: 6c140091-c1c2-436e-a0af-3582bb09711e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tỷ lệ trễ sau]
+
+	column 'Giảm (điểm %)'
+		formatString: 0.00
+		lineageTag: 3ebb20de-7c94-412b-8c3d-f6110e174383
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Giảm (điểm %)]
+
+	column 'Thứ tự'
+		isHidden
+		lineageTag: 8802e9ed-343e-489d-813d-7c2563976706
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Thứ tự]
+
+	partition 'Scenario Reference' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Kịch bản (giảm 20%)", STRING,
+				    "Tỷ lệ trễ sau", DOUBLE,
+				    "Giảm (điểm %)", DOUBLE,
+				    "Thứ tự", INTEGER,
+				    {
+				        { "Sửa cách đặt ETA", 0.5144, 10.11, 1 },
+				        { "5 khách hàng lớn nhất", 0.5189, 9.67, 2 },
+				        { "5 nhà xe trễ nhiều nhất", 0.5775, 3.81, 3 },
+				        { "10 tuyến trễ nhiều nhất", 0.5850, 3.06, 4 }
+				    }
+				)
+

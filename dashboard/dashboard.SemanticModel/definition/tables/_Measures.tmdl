@@ -1,0 +1,787 @@
+/// 01 Volume
+/// 
+table _Measures
+	lineageTag: 9f0c8b07-e9ba-4743-9049-90333f5db293
+
+	measure 'Total Bookings' = COUNTROWS ( fact_delivery_trip )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 07f98049-06a9-484d-a0cf-f2a4a7826c03
+
+	measure 'Valid KPI Bookings' = ```
+			
+			CALCULATE ( [Total Bookings], fact_delivery_trip[valid_kpi_timeline] = 1 )
+			
+			```
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 1807abf1-cd49-4b3c-b127-da7c9c2a0fa4
+
+	measure 'Delayed Bookings' = CALCULATE([Total Bookings], fact_delivery_trip[is_delayed] = 1)
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 54f4d158-18cb-4077-abed-cd808866b503
+
+	measure 'On-Time Bookings' = CALCULATE([Total Bookings], fact_delivery_trip[is_delayed] = 0)
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 42a10b85-8e1a-4394-bf15-edef66296a54
+
+	measure 'Unknown KPI Bookings' = [Total Bookings] - [Valid KPI Bookings]
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: bf6c8f16-aa8e-4456-967d-6a10713a9d68
+
+	measure 'Severe Delay Bookings' = CALCULATE([Total Bookings], fact_delivery_trip[is_severe_delay]=1)
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 90344f49-0774-4180-a21b-f0da006cbc09
+
+	measure 'Delay Rate' = DIVIDE([Delayed Bookings], [Valid KPI Bookings])
+		formatString: 0.0%
+		displayFolder: 02 Rate
+		lineageTag: 86511ca7-e191-4360-adc4-d52769560720
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Rate' = Divide([On-Time Bookings], [Valid KPI Bookings])
+		formatString: 0.0%
+		displayFolder: 02 Rate
+		lineageTag: acd27086-1c2d-464e-920a-fe4dbd1d13a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Severe Delay Rate' = DIVIDE([Severe Delay Bookings],[Valid KPI Bookings])
+		formatString: 0.0%
+		displayFolder: 02 Rate
+		lineageTag: 3df741e9-4d80-40ac-8b00-0b4b0b9729b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Line Haul Delay Rate' = ```
+			CALCULATE ( [Delay Rate], fact_delivery_trip[route_type] = "Line Haul" )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 02 Rate
+		lineageTag: bf98caf0-292a-438e-8380-74db5c89dc16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delay Rate Baseline' = ```
+			
+			CALCULATE ( [Delay Rate], ALLSELECTED () )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 02 Rate
+		lineageTag: 5cd6d97d-0cc9-437d-95cd-e2a240b6bc44
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delay Rate vs Baseline (pp)' = ```
+			( [Delay Rate] - [Delay Rate Baseline] ) * 100
+			
+			```
+		formatString: +0.0" điểm %";-0.0" điểm %";0.0" điểm %"
+		displayFolder: 02 Rate
+		lineageTag: fb3e5528-53a0-4437-b80b-761bb46522cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Delay Hours' = CALCULATE(SUM(fact_delivery_trip[delay_hours]),fact_delivery_trip[is_delayed]=1)
+		formatString: #,0.0
+		displayFolder: 03 Severity
+		lineageTag: f8fab7f7-194f-469c-9dd5-74555346780b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Delay Hours' = CALCULATE(AVERAGE(fact_delivery_trip[delay_hours]),fact_delivery_trip[is_delayed] =1 )
+		formatString: #,0.0
+		displayFolder: 03 Severity
+		lineageTag: a81cbc80-1026-40f6-a7f0-99b9ef355f96
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Delay Hours' = ```
+			
+			CALCULATE ( MEDIAN ( fact_delivery_trip[delay_hours] ), fact_delivery_trip[is_delayed] = 1 )
+			
+			```
+		formatString: #,0.0
+		displayFolder: 03 Severity
+		lineageTag: dad34873-3821-4b12-a706-e20f688b59ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P90 Delay Hours' = ```
+			
+			CALCULATE (
+			    PERCENTILE.INC ( fact_delivery_trip[delay_hours], 0.9 ),
+			    fact_delivery_trip[is_delayed] = 1
+			)
+			
+			```
+		formatString: #,0.0
+		displayFolder: 03 Severity
+		lineageTag: 02fcba48-3dca-4d28-b409-3ff08ef2ee64
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Delay Days' = ```
+			DIVIDE ( [Median Delay Hours], 24 )
+			
+			```
+		formatString: " 0.0"" ngày"" "
+		displayFolder: 03 Severity
+		lineageTag: 6d19cbdd-9e87-48db-b3a1-41a004159918
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Delay Contribution %' = ```
+			
+			DIVIDE ( [Delayed Bookings], CALCULATE ( [Delayed Bookings], ALLSELECTED () ) )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 04 Contribution
+		lineageTag: 7aaac722-c3a5-4368-af92-8103956f9fc0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sample OK' = ```
+			IF ( [Valid KPI Bookings] >= 20, 1, 0 )
+			
+			```
+		formatString: 0
+		displayFolder: 04 Contribution
+		lineageTag: 18d02b6a-018f-4059-88de-8c66d7733985
+
+	measure 'Cumulative Delay Share (Customer)' = ```
+			
+			VAR CurDelayed = [Delayed Bookings]
+			VAR Tbl =
+			    ADDCOLUMNS (
+			        ALLSELECTED ( dim_customer[customer_name] ),
+			        "@d", [Delayed Bookings]
+			    )
+			VAR Cum = SUMX ( FILTER ( Tbl, [@d] >= CurDelayed ), [@d] )
+			RETURN
+			    DIVIDE ( Cum, CALCULATE ( [Delayed Bookings], ALLSELECTED ( dim_customer[customer_name] ) ) )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 04 Contribution
+		lineageTag: fd794c3e-8b93-4d34-80fd-2dae7a974366
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pareto 80% Line' = ```
+			0.8
+			
+			```
+		formatString: 0.0%
+		displayFolder: 04 Contribution
+		lineageTag: f5a2f350-adcb-4dfa-9181-4a7b517f4639
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'LH Assessed Bookings' = ```
+			
+			CALCULATE (
+			    [Valid KPI Bookings],
+			    fact_delivery_trip[eta_feasibility] <> "Not Assessed"
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: 05 ETA Planning
+		lineageTag: d4be1411-21fd-4e34-bed0-2681891ea574
+
+	measure 'LH Assessed Delayed' = ```
+			
+			CALCULATE (
+			    [Delayed Bookings],
+			    fact_delivery_trip[eta_feasibility] <> "Not Assessed"
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: 05 ETA Planning
+		lineageTag: d7dc5ad3-2403-43b1-969f-2aac8c667206
+
+	measure 'Infeasible ETA Bookings' = ```
+			
+			CALCULATE ( [Valid KPI Bookings], fact_delivery_trip[eta_feasibility] = "Infeasible ETA" )
+			
+			```
+		formatString: #,0
+		displayFolder: 05 ETA Planning
+		lineageTag: bf516343-82ee-46ff-8107-095808adfef7
+
+	measure 'Infeasible ETA Share' = ```
+			DIVIDE ( [Infeasible ETA Bookings], [LH Assessed Bookings] )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 05 ETA Planning
+		lineageTag: ffd0855d-1091-46be-a7eb-cdba00d8b846
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delay Rate (Infeasible ETA)' = ```
+			
+			CALCULATE ( [Delay Rate], fact_delivery_trip[eta_feasibility] = "Infeasible ETA" )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 05 ETA Planning
+		lineageTag: 70f1efe9-9f65-427d-837e-9e7e34442d36
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delay Rate (Feasible ETA)' = ```
+			
+			CALCULATE ( [Delay Rate], fact_delivery_trip[eta_feasibility] = "Feasible ETA" )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 05 ETA Planning
+		lineageTag: 5f450aff-00f0-40a8-a6e1-c824a719d829
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delays from Infeasible ETA %' = ```
+			
+			DIVIDE (
+			    CALCULATE ( [Delayed Bookings], fact_delivery_trip[eta_feasibility] = "Infeasible ETA" ),
+			    [LH Assessed Delayed]
+			)
+			
+			```
+		formatString: 0.0%
+		displayFolder: 05 ETA Planning
+		lineageTag: 203dbe0c-3848-4579-a15b-a1511c66d2a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Planned Lead Hours' = ```
+			
+			CALCULATE (
+			    MEDIAN ( fact_delivery_trip[planned_lead_hours] ),
+			    fact_delivery_trip[valid_kpi_timeline] = 1
+			)
+			
+			```
+		formatString: #,0.0
+		displayFolder: 05 ETA Planning
+		lineageTag: 7e4353f4-c563-4ed7-8bda-45723a636e0a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Expected Delayed' = ```
+			
+			CALCULATE (
+			    SUM ( fact_delivery_trip[expected_delay_rate] ),
+			    fact_delivery_trip[valid_kpi_timeline] = 1
+			)
+			
+			```
+		formatString: #,0.0
+		displayFolder: 06 Supplier Index
+		lineageTag: 1f6c385c-3994-499e-82eb-67413c62216e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Performance Index' = ```
+			
+			IF ( [LH Assessed Bookings] >= 30, DIVIDE ( [LH Assessed Delayed], [Expected Delayed] ) )
+			
+			```
+		formatString: 0.00
+		displayFolder: 06 Supplier Index
+		lineageTag: 88a64b41-3eab-4715-938e-76b8a638ad25
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Excess Delays' = ```
+			
+			IF ( [LH Assessed Bookings] >= 30, [LH Assessed Delayed] - [Expected Delayed] )
+			
+			```
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 06 Supplier Index
+		lineageTag: 4ec0ef95-8f6f-48af-9a41-84369337fb65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Index Color' = ```
+			
+			VAR i = [Performance Index]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( i ), "#6E7A8C",
+			        i >= 1.2, "#DD5302",
+			        i > 1, "#B87A00",
+			        "#388E3C"
+			    )
+			
+			```
+		displayFolder: 06 Supplier Index
+		lineageTag: 81304e44-ff4a-4fb6-a0c3-e4df53ad8941
+
+	measure 'Index Label' = ```
+			
+			VAR i = [Performance Index]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( i ), "Mẫu < 30",
+			        i >= 1.2, "Kém hơn kỳ vọng rõ rệt",
+			        i > 1, "Hơi kém kỳ vọng",
+			        "Bằng hoặc tốt hơn kỳ vọng"
+			    )
+			
+			```
+		displayFolder: 06 Supplier Index
+		lineageTag: d733fd29-6dcd-4bb5-a9b2-017710a46b40
+
+	measure 'Invalid Timeline Bookings' = ```
+			
+			CALCULATE ( [Total Bookings], fact_delivery_trip[invalid_timeline] = 1 )
+			
+			```
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: 62b91ad3-a4d2-42ec-ba17-6469fe4a31cc
+
+	measure 'Missing Distance Bookings' = ```
+			
+			CALCULATE ( [Total Bookings], fact_delivery_trip[distance_available] = 0 )
+			
+			```
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: 70e1e284-b3a1-43f8-a5c7-1daa20c9300e
+
+	measure 'Unknown Vehicle Bookings' = ```
+			
+			CALCULATE ( [Total Bookings], fact_delivery_trip[vehicle_type_known] = 0 )
+			
+			```
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: 5d9a3cce-9b9f-4754-840d-4c10af165f77
+
+	measure 'Unknown Supplier Bookings' = ```
+			
+			CALCULATE ( [Total Bookings], dim_supplier[is_known] = 0 )
+			
+			```
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: 489fbbde-813f-4da1-a9eb-1979c6f7c7f8
+
+	measure 'Distance Not Usable Bookings' = ```
+			
+			CALCULATE ( [Total Bookings], fact_delivery_trip[analysis_distance_valid] = 0 )
+			
+			```
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: 71fe8e4d-bc36-4917-aa8d-96f6940b603e
+
+	measure 'KPI Coverage %' = ```
+			DIVIDE ( [Valid KPI Bookings], [Total Bookings] )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 07 Data Quality
+		lineageTag: c043aed0-c2c1-4f12-87ac-65997bde2171
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Headline Overview' = ```
+			
+			"Delay Rate " & FORMAT ( [Delay Rate], "0.0%" )
+			    & " trên " & FORMAT ( [Valid KPI Bookings], "#,0" ) & " booking hợp lệ · "
+			    & FORMAT ( [Severe Delay Rate], "0.0%" ) & " trễ trên 72h · median trễ "
+			    & FORMAT ( [Median Delay Days], "0.0" ) & " ngày"
+			
+			```
+		displayFolder: 08 Text
+		lineageTag: 10eb3807-b5df-4459-a289-d081b06b1dfc
+
+	measure 'Headline ETA' = ```
+			
+			FORMAT ( [Infeasible ETA Share], "0%" )
+			    & " chuyến Line Haul có Planned ETA không khả thi → trễ "
+			    & FORMAT ( [Delay Rate (Infeasible ETA)], "0%" )
+			    & " (so với " & FORMAT ( [Delay Rate (Feasible ETA)], "0%" ) & " khi ETA khả thi)"
+			
+			```
+		displayFolder: 08 Text
+		lineageTag: 81ea5389-918a-49e8-b217-cfd4f229bbb5
+
+	measure 'Threshold Alarm' = ```
+			0.50
+			
+			```
+		formatString: 0%
+		displayFolder: 10 Frame
+		lineageTag: d74a3c95-8903-47a9-9fa1-5ac2f9fcdbb3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Threshold Warn' = ```
+			0.30
+			
+			```
+		formatString: 0%
+		displayFolder: 10 Frame
+		lineageTag: 887cdcbe-79db-4117-a9da-534dd96c9c57
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delay Rate Status Icon' = ```
+			
+			VAR r = [Delay Rate]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( r ), "●", r >= [Threshold Alarm], "▼", r >= [Threshold Warn], "▬", "▲" )
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 1fa92654-5d9f-4538-b0d7-43c16e0e6c1e
+
+	measure 'Delay Rate Status Text Color' = ```
+			
+			VAR r = [Delay Rate]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( r ), "#475569", r >= [Threshold Alarm], "#B23A00", r >= [Threshold Warn], "#8A5200", "#1B6E2F" )
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 2fc3149e-5986-49d2-902a-1a723bc6097d
+
+	measure 'Data Freshness' = ```
+			
+			"Cập nhật dữ liệu: " & FORMAT ( MAX ( meta_refresh[last_refresh] ), "dd/MM/yyyy HH:mm" )
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 44b5a8e7-7ef8-4bc9-afff-46a2259acaec
+
+	measure 'Reporting Period' = ```
+			
+			"Kỳ báo cáo: "
+			    & FORMAT ( MIN ( fact_delivery_trip[booking_date] ), "dd/MM/yyyy" )
+			    & " - "
+			    & FORMAT ( MAX ( fact_delivery_trip[booking_date] ), "dd/MM/yyyy" )
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: d4f186a4-60e0-4e37-a946-ef2fd91a0303
+
+	measure 'Alert Strip Text' = ```
+			
+			VAR r = [Line Haul Delay Rate]
+			RETURN
+			    IF (
+			        r >= [Threshold Alarm],
+			        "▼  Tuyến đường dài vượt ngưỡng báo động "
+			            & FORMAT ( [Threshold Alarm], "0%" )
+			            & "  ·  cao hơn ngưỡng "
+			            & FORMAT ( ( r - [Threshold Alarm] ) * 100, "0.0" )
+			            & " điểm %"
+			    )
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 52b70223-5e0b-4fa5-85dd-44f3fd6d7e9d
+
+	measure 'KPI Delay Twin' = ```
+			
+			FORMAT ( [Delayed Bookings], "#,0" ) & " / " & FORMAT ( [Valid KPI Bookings], "#,0" ) & " booking trễ"
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: bed35ffc-3c4c-415b-ba87-aab4cb551ccd
+
+	measure 'KPI Delay Anchor' = ```
+			
+			[Delay Rate Status Icon] & " Ngưỡng " & FORMAT ( [Threshold Alarm], "0%" )
+			    & " · " & FORMAT ( ( [Delay Rate] - [Threshold Alarm] ) * 100, "+0.0;-0.0" ) & " điểm %"
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 910a9b15-0d79-4009-a1c1-ed7fb522c8e5
+
+	measure 'KPI Line Haul Twin' = ```
+			
+			VAR d = CALCULATE ( [Delayed Bookings], fact_delivery_trip[route_type] = "Line Haul" )
+			VAR n = CALCULATE ( [Valid KPI Bookings], fact_delivery_trip[route_type] = "Line Haul" )
+			RETURN FORMAT ( d, "#,0" ) & " / " & FORMAT ( n, "#,0" ) & " booking đường dài"
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 83c94b0e-1bab-48e6-8404-aee6ac0e4902
+
+	measure 'KPI Line Haul Anchor' = ```
+			
+			FORMAT ( ( [Line Haul Delay Rate] - [Delay Rate] ) * 100, "+0.0;-0.0" ) & " điểm % so với toàn mạng"
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 66cde43e-1edd-49ce-adb8-eae4bdcd2416
+
+	measure 'KPI Severe Twin' = ```
+			FORMAT ( [Severe Delay Bookings], "#,0" ) & " booking trễ trên 3 ngày"
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 1c08e917-d4e7-4013-a54c-7cc87a74f6bc
+
+	measure 'KPI Severe Anchor' = ```
+			
+			"= " & FORMAT ( DIVIDE ( [Severe Delay Bookings], [Delayed Bookings] ), "0.0%" ) & " số booking trễ"
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 88548ba8-2db2-4452-9292-0ce47d72e365
+
+	measure 'KPI Median Twin' = ```
+			"10% chuyến trễ hơn " & FORMAT ( [P90 Delay Hours] / 24, "0.0" ) & " ngày"
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 44c1af9a-afd3-4793-ad9b-e11a929ae89f
+
+	measure 'KPI Median Anchor' = ```
+			"= " & FORMAT ( [Median Delay Hours], "0" ) & " giờ"
+			
+			```
+		displayFolder: 10 Frame
+		lineageTag: 78bbb073-9cc8-4237-8ea5-88c5a1689016
+
+	measure 'Top 5 Customer Delay Share' = ```
+			
+			VAR Top5 = TOPN ( 5, ALLSELECTED ( dim_customer[customer_name] ), [Delayed Bookings] )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Delayed Bookings], Top5 ),
+			        CALCULATE ( [Delayed Bookings], ALLSELECTED ( dim_customer[customer_name] ) )
+			    )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 10 Frame
+		lineageTag: c585e861-7b9c-43cd-a15a-8f95b25474b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 10 Route Delay Share' = ```
+			
+			VAR Top10 = TOPN ( 10, ALLSELECTED ( dim_route[route] ), [Delayed Bookings] )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Delayed Bookings], Top10 ),
+			        CALCULATE ( [Delayed Bookings], ALLSELECTED ( dim_route[route] ) )
+			    )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 10 Frame
+		lineageTag: 6929bd25-2e8f-4773-b35b-416266447c87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rated Suppliers' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( FILTER ( VALUES ( dim_supplier[supplier_name] ), NOT ISBLANK ( [Performance Index] ) ) ),
+			    dim_supplier[is_known] = 1
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: 10 Frame
+		lineageTag: a2b8c307-43d8-4472-8ca9-fb066fa5a0d7
+
+	measure 'Underperforming Suppliers' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( FILTER ( VALUES ( dim_supplier[supplier_name] ), [Performance Index] >= 1.2 ) ),
+			    dim_supplier[is_known] = 1
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: 10 Frame
+		lineageTag: 2ae857e5-3140-4ae6-aac8-640191577f27
+
+	measure 'Underperformer Excess Delays' = ```
+			
+			CALCULATE (
+			    SUMX ( FILTER ( VALUES ( dim_supplier[supplier_name] ), [Performance Index] >= 1.2 ), [Excess Delays] ),
+			    dim_supplier[is_known] = 1
+			)
+			
+			```
+		formatString: +0.0" chuyến";-0.0" chuyến";0.0" chuyến"
+		displayFolder: 10 Frame
+		lineageTag: af12ead4-69ad-4ad8-a20e-cfb6245a6a4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Month Delay Rate' = ```
+			
+			VAR d = CALCULATE ( MAX ( fact_delivery_trip[booking_date_key] ), fact_delivery_trip[valid_kpi_timeline] = 1 )
+			RETURN CALCULATE ( [Delay Rate], dim_date[year_month_num] = YEAR ( d ) * 100 + MONTH ( d ) )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 10 Frame
+		lineageTag: 717595c5-6735-4259-b34e-dbb0757ef509
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prev Month Delay Rate' = ```
+			
+			VAR d = CALCULATE ( MAX ( fact_delivery_trip[booking_date_key] ), fact_delivery_trip[valid_kpi_timeline] = 1 )
+			VAR p = EDATE ( d, -1 )
+			RETURN CALCULATE ( [Delay Rate], dim_date[year_month_num] = YEAR ( p ) * 100 + MONTH ( p ) )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 10 Frame
+		lineageTag: 4377fb52-1ea5-4c04-a286-af3c39ba215e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Month MoM (pp)' = ```
+			( [Latest Month Delay Rate] - [Prev Month Delay Rate] ) * 100
+			
+			```
+		formatString: +0.0" điểm %";-0.0" điểm %";0.0" điểm %"
+		displayFolder: 10 Frame
+		lineageTag: a9bcfdba-143f-4cc5-9d36-ccaf979fc683
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Month Valid Bookings' = ```
+			
+			VAR d = CALCULATE ( MAX ( fact_delivery_trip[booking_date_key] ), fact_delivery_trip[valid_kpi_timeline] = 1 )
+			RETURN CALCULATE ( [Valid KPI Bookings], dim_date[year_month_num] = YEAR ( d ) * 100 + MONTH ( d ) )
+			
+			```
+		formatString: #,0
+		displayFolder: 10 Frame
+		lineageTag: a23ae4be-ee6b-400a-be77-45af240a6bf5
+
+	measure 'Latest Month Infeasible ETA Share' = ```
+			
+			VAR d = CALCULATE ( MAX ( fact_delivery_trip[booking_date_key] ), fact_delivery_trip[valid_kpi_timeline] = 1 )
+			RETURN CALCULATE ( [Infeasible ETA Share], dim_date[year_month_num] = YEAR ( d ) * 100 + MONTH ( d ) )
+			
+			```
+		formatString: 0.0%
+		displayFolder: 10 Frame
+		lineageTag: 7d37d3b1-5c09-4f9f-84ce-1077c9536b33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Network Valid Bookings' = CALCULATE ( [Valid KPI Bookings], REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: 09 Simulator
+		lineageTag: 904f0628-943b-47c0-b344-df74e18663bb
+
+	measure 'Network Delayed Bookings' = CALCULATE ( [Delayed Bookings], REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: 09 Simulator
+		lineageTag: a7d38fe6-8cbf-4b44-b8d8-3bb67317a6ec
+
+	measure 'Network Delay Rate' = DIVIDE ( [Network Delayed Bookings], [Network Valid Bookings] )
+		formatString: 0.0%
+		displayFolder: 09 Simulator
+		lineageTag: 34c3db32-cf7f-48c2-b5a8-e3abec09dd43
+
+	measure 'Targeted Delayed Bookings' = [Delayed Bookings]
+		formatString: #,0
+		displayFolder: 09 Simulator
+		lineageTag: 7112b88f-7d0a-41e6-a944-a3a2005e37fd
+
+	measure 'Avoided Delays (Est.)' = [Targeted Delayed Bookings] * [Delay Reduction % Value]
+		formatString: #,0
+		displayFolder: 09 Simulator
+		lineageTag: 6ef582b8-2a3f-489d-843a-65b76f3174bf
+
+	measure 'Projected Delay Rate' = DIVIDE ( [Network Delayed Bookings] - [Avoided Delays (Est.)], [Network Valid Bookings] )
+		formatString: 0.0%
+		displayFolder: 09 Simulator
+		lineageTag: 3b1b3324-7061-4f75-af4c-4ce75cda8865
+
+	measure 'Improvement (pp)' = ( [Network Delay Rate] - [Projected Delay Rate] ) * 100
+		formatString: 0.0" điểm %"
+		displayFolder: 09 Simulator
+		lineageTag: 7be33c4b-448d-4db0-a58c-9ed8da28ac16
+
+	measure 'Relative Delay Reduction' = DIVIDE ( [Avoided Delays (Est.)], [Network Delayed Bookings] )
+		formatString: 0.0%
+		displayFolder: 09 Simulator
+		lineageTag: 1aff8a92-6bbf-4fd7-8318-c89f8608539e
+
+	measure 'Booking Share %' = DIVIDE ( [Total Bookings], CALCULATE ( [Total Bookings], ALLSELECTED ( fact_delivery_trip[delay_level] ) ) )
+		formatString: 0.0%
+		displayFolder: 04 Contribution
+		lineageTag: a6c569fd-42b8-4ba0-9537-1579f1cd1114
+
+	measure 'Baseline Font Color' = IF ( [Delay Rate vs Baseline (pp)] > 0, "#B23A00", "#1B6E2F" )
+		displayFolder: 10 Frame
+		lineageTag: 6d147810-58d9-43dd-bc34-407914e679e7
+
+	measure 'KPI ETA Infeasible Twin' = FORMAT ( [Infeasible ETA Bookings], "#,0" ) & " / " & FORMAT ( [LH Assessed Bookings], "#,0" ) & " chuyến đường dài"
+		displayFolder: 10 Frame
+		lineageTag: 2db58d3f-a928-4cc1-a565-e107ef7d8ae4
+
+	measure 'KPI Network Delay Anchor' = "Toàn mạng: " & FORMAT ( [Delay Rate], "0.0%" )
+		displayFolder: 10 Frame
+		lineageTag: 8583b0a1-5288-4d79-bb1a-23de982603a2
+
+	measure 'KPI ETA Delays Twin' = "trên " & FORMAT ( [LH Assessed Delayed], "#,0" ) & " chuyến trễ đường dài"
+		displayFolder: 10 Frame
+		lineageTag: 5b3c7588-e099-43e7-9ded-4024fa61ac82
+
+	measure 'Customer Mix %' = DIVIDE ( [Valid KPI Bookings], CALCULATE ( [Valid KPI Bookings], REMOVEFILTERS ( dim_customer ) ) )
+		formatString: 0.0%
+		displayFolder: 04 Contribution
+		lineageTag: af5fa2bb-128a-4b0e-b3cf-ed42d97c80fd
+
+	measure 'KPI Delayed Anchor' = "trên " & FORMAT ( [Delayed Bookings], "#,0" ) & " chuyến trễ"
+		displayFolder: 10 Frame
+		lineageTag: d44857cd-0d13-40ed-b30f-8dc64888810e
+
+	measure 'KPI Valid Anchor' = "trên " & FORMAT ( [Valid KPI Bookings], "#,0" ) & " booking hợp lệ"
+		displayFolder: 10 Frame
+		lineageTag: 4e1aef6a-0606-4a31-9234-3aaec8d180f0
+
+	measure 'KPI Rated Anchor' = "trên " & FORMAT ( [Rated Suppliers], "#,0" ) & " nhà xe được chấm"
+		displayFolder: 10 Frame
+		lineageTag: 98d66f31-102a-44c5-911d-7fe358f67b32
+
+	measure 'KPI Coverage Twin' = FORMAT ( [Valid KPI Bookings], "#,0" ) & " / " & FORMAT ( [Total Bookings], "#,0" ) & " booking"
+		displayFolder: 10 Frame
+		lineageTag: 6b67ce44-e12f-43d4-97ed-900e43915e75
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

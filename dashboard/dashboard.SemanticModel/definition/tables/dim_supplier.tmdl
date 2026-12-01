@@ -1,0 +1,54 @@
+table dim_supplier
+	lineageTag: d369b893-ea84-4789-90ce-df9a39a2ad53
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40056516-3af6-4013-a087-a164d18dd939
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: 1ac0877d-8502-4de6-a30b-69c3f655a9f1
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_known
+		dataType: int64
+		formatString: 0
+		lineageTag: 506f11f6-398f-4041-bf11-e1f1230a68ca
+		summarizeBy: none
+		sourceColumn: is_known
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_supplier = m
+		mode: import
+		queryGroup: Dimentions
+		source =
+				let
+				    Source = stg_delivery_trip,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"supplier_name"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"supplier_name", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "Index", 0, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "supplier_key"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each true),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "is_known", each if [supplier_name] = "Unknown" or [supplier_name] = "Unknow" then 0 else 1),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Custom",{"supplier_key", "supplier_name", "is_known"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Reordered Columns",{{"is_known", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,42 @@
+table dim_customer
+	lineageTag: 746f9df2-0559-4e3c-a5bb-d9110c2a76b9
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a0c322e-c205-4922-b1d7-0cad16dbf930
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 187cf379-4722-47c8-a289-851d3343b3fa
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		queryGroup: Dimentions
+		source =
+				let
+				    Source = stg_delivery_trip,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"customer_name"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"customer_name"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"customer_name", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "Index", 0, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "customer_key"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"customer_key", "customer_name"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

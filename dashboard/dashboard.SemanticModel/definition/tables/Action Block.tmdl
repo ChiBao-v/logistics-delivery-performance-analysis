@@ -1,0 +1,52 @@
+table 'Action Block'
+	lineageTag: e841003c-3b32-4e65-88bf-f6bbb9fdb053
+
+	column 'Vấn đề'
+		lineageTag: c81641c1-de30-4bed-b0a4-88a4e23ad6fe
+		isNameInferred
+		sourceColumn: [Vấn đề]
+
+	column 'Mức ảnh hưởng'
+		lineageTag: fd6b1aaf-26c0-4987-9cf9-131a0cfa32ab
+		isNameInferred
+		sourceColumn: [Mức ảnh hưởng]
+
+	column 'Người chịu trách nhiệm'
+		lineageTag: 54bddd61-773e-4129-b348-0175c3448377
+		isNameInferred
+		sourceColumn: [Người chịu trách nhiệm]
+
+	column 'Hành động'
+		lineageTag: caf499b7-0395-4840-86b9-98adfccb6b54
+		isNameInferred
+		sourceColumn: [Hành động]
+
+	column Hạn
+		lineageTag: e602e339-0167-4003-9bf2-22c63e9bf578
+		isNameInferred
+		sourceColumn: [Hạn]
+
+	column 'Trạng thái'
+		lineageTag: f515f48c-4c36-4320-a98e-3ee7bac1b226
+		isNameInferred
+		sourceColumn: [Trạng thái]
+
+	partition 'Action Block' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Vấn đề", STRING,
+				    "Mức ảnh hưởng", STRING,
+				    "Người chịu trách nhiệm", STRING,
+				    "Hành động", STRING,
+				    "Hạn", STRING,
+				    "Trạng thái", STRING,
+				    {
+				        { "ETA đặt quá gấp", "1,794 booking trễ (đường dài)", "Transport Planning (cấu hình TMS)", "Đặt ETA = giờ xe chạy + quãng đường ÷ 250 km/ngày + thời gian bốc xếp; bỏ mặc định 100 giờ", "31/01/2027", "Open" },
+				        { "Ericsson trễ cả khi ETA hợp lý", "197 booking trễ", "Key Account Manager (Ericsson)", "Rà soát quy trình nhận hàng và định nghĩa ETA với khách", "15/01/2027", "Open" },
+				        { "Ford trễ 49.6% khi ETA hợp lý", "62 booking trễ khi ETA hợp lý", "Transport Operations", "Rà soát thực thi trên các tuyến của Ford", "31/01/2027", "Open" },
+				        { "Nhà xe kém hơn kỳ vọng (chỉ số ≥ 1.2)", "+37.9 booking trễ vượt kỳ vọng", "Carrier Management", "Chấm điểm nhà xe hằng tháng; họp cải thiện với 3 nhà xe", "31/01/2027", "Open" },
+				        { "Booking thiếu tên nhà xe", "217 booking", "Data Governance", "Bắt buộc nhập nhà xe khi tạo booking", "31/12/2026", "Open" }
+				    }
+				)
+
