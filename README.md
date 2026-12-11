@@ -71,7 +71,7 @@ The Power BI report ([dashboard/logistic-delivery-dashboard.pbip](dashboard/logi
 
 ### 4.1 Overview
 
-![Overview page](images\01_Overview.png)
+![Overview page](images/01_Overview.png)
 
 **Purpose:** give management the state of delivery performance in a single screen before drilling into causes.
 
@@ -85,7 +85,7 @@ The Power BI report ([dashboard/logistic-delivery-dashboard.pbip](dashboard/logi
 
 ### 4.2 ETA Planning
 
-![ETA Planning page](images\02_ETA-Planning.png)
+![ETA Planning page](images/02_ETA-Planning.png)
 
 **Purpose:** test whether delays come from slow execution or from planned ETAs that cannot be met. This is the core root-cause page.
 
@@ -99,7 +99,7 @@ The Power BI report ([dashboard/logistic-delivery-dashboard.pbip](dashboard/logi
 
 ### 4.3 Customer & Route
 
-![Customer & Route page](images\03_Customers-Route.png)
+![Customer & Route page](images/03_Customers-Route.png)
 
 **Purpose:** find where delays are concentrated, so that action can be targeted instead of applied network-wide.
 
@@ -112,7 +112,7 @@ The Power BI report ([dashboard/logistic-delivery-dashboard.pbip](dashboard/logi
 
 ### 4.4 Carrier
 
-![Carrier page](images\04_Vendors.png)
+![Carrier page](images/04_Vendors.png)
 
 **Purpose:** rate carriers fairly by comparing each carrier with the expected delay for the same kind of trip, instead of using the raw delay rate.
 
@@ -126,7 +126,7 @@ The Power BI report ([dashboard/logistic-delivery-dashboard.pbip](dashboard/logi
 
 ### 4.5 Trend & Mix
 
-![Trend & Mix page](images\05_Trend.png)
+![Trend & Mix page](images/05_Trend.png)
 
 **Purpose:** check whether the drop in the delay rate in 06 to 08/2020 is a real operational improvement or the effect of a changing customer mix.
 
@@ -140,7 +140,7 @@ The Power BI report ([dashboard/logistic-delivery-dashboard.pbip](dashboard/logi
 
 ### 4.6 Impact & Action
 
-![Impact & Action page](images\06_Impact-Action.png)
+![Impact & Action page](images/06_Impact-Action.png)
 
 **Purpose:** turn the findings into decisions. Users pick a target group and a reduction percentage, and the overall KPI recalculates instantly.
 
@@ -177,7 +177,7 @@ Every insight page uses the same layout: a one-sentence conclusion, one chart, 2
 
 Star schema built in Power Query from one flat export (`data/powerbi/delivery_trip_flat.csv`).
 
-![Data model](images\08_Data-Modeling.png)
+![Data model](images/08_Data-Modeling.png)
 
 | Table | Type | Content |
 |---|---|---|
