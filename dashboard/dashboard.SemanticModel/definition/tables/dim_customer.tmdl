@@ -3,7 +3,6 @@ table dim_customer
 
 	column customer_key
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: 1a0c322e-c205-4922-b1d7-0cad16dbf930
 		summarizeBy: none

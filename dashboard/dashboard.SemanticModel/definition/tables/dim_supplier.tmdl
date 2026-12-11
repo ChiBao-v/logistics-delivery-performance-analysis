@@ -3,7 +3,6 @@ table dim_supplier
 
 	column supplier_key
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: 40056516-3af6-4013-a087-a164d18dd939
 		summarizeBy: none

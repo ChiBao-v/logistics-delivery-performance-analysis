@@ -287,7 +287,6 @@ table fact_delivery_trip
 
 	column delay_level_order
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: f93b1f55-3eda-4455-bf79-a31c8dcb17a9
 		summarizeBy: sum
@@ -412,7 +411,6 @@ table fact_delivery_trip
 
 	column booking_date_key
 		dataType: dateTime
-		isHidden
 		formatString: Long Date
 		lineageTag: 98d91b02-2741-4b85-b974-dea0397a7835
 		summarizeBy: none

@@ -88,8 +88,8 @@
         },
         {
           "location": {
-            "x": 1119.5851976212,
-            "y": 254.1813858596058
+            "x": 1367.6278315352456,
+            "y": 472.62802368163449
           },
           "nodeIndex": "_Measures",
           "nodeLineageTag": "9f0c8b07-e9ba-4743-9049-90333f5db293",
@@ -101,8 +101,8 @@
         },
         {
           "location": {
-            "x": 1339.4918661488111,
-            "y": 83.135984458706588
+            "x": 1356.4038639156779,
+            "y": 128.2346451703512
           },
           "nodeIndex": "meta_refresh",
           "nodeLineageTag": "124fa51a-a1ae-4d83-9052-ad0d91df7a44",
@@ -114,8 +114,8 @@
         },
         {
           "location": {
-            "x": 1391.6878901549937,
-            "y": 252.17328913349638
+            "x": 1364.9105603574549,
+            "y": 256.40128857521307
           },
           "nodeIndex": "Delay Reduction %",
           "nodeLineageTag": "a4ff51f8-af05-4b88-9c3f-49f17264370b",
@@ -153,7 +153,7 @@
         }
       ],
       "name": "All tables",
-      "zoomValue": 70.955543900968848,
+      "zoomValue": 70.955543900968863,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

@@ -3,7 +3,6 @@ table dim_route
 
 	column route_key
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: f9a8a3ec-b0a2-4057-8977-7d59b3924010
 		summarizeBy: none

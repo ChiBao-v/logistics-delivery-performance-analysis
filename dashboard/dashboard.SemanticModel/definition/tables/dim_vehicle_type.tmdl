@@ -3,7 +3,6 @@ table dim_vehicle_type
 
 	column vehicle_type_key
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: 82ec8462-b5c5-4ab5-9a59-b8aecb98ae4e
 		summarizeBy: none
