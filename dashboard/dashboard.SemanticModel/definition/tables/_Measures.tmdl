@@ -731,7 +731,7 @@ table _Measures
 		displayFolder: 09 Simulator
 		lineageTag: 1aff8a92-6bbf-4fd7-8318-c89f8608539e
 
-	measure 'Booking Share %' = DIVIDE ( [Total Bookings], CALCULATE ( [Total Bookings], ALLSELECTED ( fact_delivery_trip[delay_level] ) ) )
+	measure 'Booking Share %' = DIVIDE ( [Total Bookings], CALCULATE ( [Total Bookings], ALLSELECTED ( fact_delivery_trip[delay_level], fact_delivery_trip[delay_level_order] ) ) )
 		formatString: 0.0%
 		displayFolder: 04 Contribution
 		lineageTag: a6c569fd-42b8-4ba0-9537-1579f1cd1114

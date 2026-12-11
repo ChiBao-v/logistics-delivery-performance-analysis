@@ -3,10 +3,10 @@
   "name": "e647639b7efc947433a7",
   "position": {
     "x": 1060,
-    "y": 646.66666666666674,
+    "y": 646.6666666666667,
     "z": 8000,
     "height": 298.33333333333337,
-    "width": 356.66666666666669,
+    "width": 356.6666666666667,
     "tabOrder": 8000
   },
   "visual": {
@@ -131,6 +131,48 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Targeted Delayed Bookings"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Network Delayed Bookings"
           }
         }
       ],

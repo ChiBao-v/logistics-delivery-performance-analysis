@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 589.55551394415,
-            "y": -1.9874349185772644
+            "x": 535.50362199139,
+            "y": 0
           },
           "nodeIndex": "dim_customer",
           "nodeLineageTag": "746f9df2-0559-4e3c-a5bb-d9110c2a76b9",
@@ -49,8 +49,8 @@
         },
         {
           "location": {
-            "x": 50,
-            "y": 470.76879649842124
+            "x": 61.313186687786981,
+            "y": 361.40799184981381
           },
           "nodeIndex": "dim_supplier",
           "nodeLineageTag": "d369b893-ea84-4789-90ce-df9a39a2ad53",
@@ -62,8 +62,8 @@
         },
         {
           "location": {
-            "x": 560.24658717080354,
-            "y": 526.34657826699276
+            "x": 482.31130109938226,
+            "y": 485.87049499508566
           },
           "nodeIndex": "dim_vehicle_type",
           "nodeLineageTag": "5266dfa6-ff88-480e-8dd7-f071122e99a7",
@@ -153,7 +153,7 @@
         }
       ],
       "name": "All tables",
-      "zoomValue": 70.955543900968863,
+      "zoomValue": 79.55318203769987,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

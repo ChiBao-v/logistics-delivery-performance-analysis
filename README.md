@@ -104,6 +104,7 @@ The Power BI report ([dashboard/logistic-delivery-dashboard.pbip](dashboard/logi
 **Purpose:** find where delays are concentrated, so that action can be targeted instead of applied network-wide.
 
 **Main visuals**
+- KPI cards: delay share of the top 5 customers, delay share of the top 10 routes, delay rate, delayed bookings
 - Pareto chart of delayed bookings by customer (top 12)
 - Matrix of delay rate by customer × ETA feasibility
 - Top 10 routes by delayed bookings
@@ -131,6 +132,7 @@ The Power BI report ([dashboard/logistic-delivery-dashboard.pbip](dashboard/logi
 **Purpose:** check whether the drop in the delay rate in 06 to 08/2020 is a real operational improvement or the effect of a changing customer mix.
 
 **Main visuals**
+- KPI cards: latest-month delay rate, change vs the previous month, latest-month bookings, latest-month infeasible ETA share
 - Bookings and delay rate for the last 3 months
 - Delay rate by month × ETA feasibility
 - Booking mix by customer and month
@@ -262,6 +264,7 @@ Each scenario assumes an intervention that removes 20% of delayed bookings in th
 │    
 ├── dashboard/
 │   ├── logistic-delivery-dashboard.pbip
+│   ├── logistic-delivery-dashboard.pdf   # static export of all 6 pages
 │   ├── dashboard.Report/          # report definition (PBIR)
 │   └── dashboard.SemanticModel/   # model definition (TMDL)
 ├── images/                 # dashboard screenshots and report preview for this README

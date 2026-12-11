@@ -3,10 +3,10 @@
   "name": "9b34a5b1069c7d810860",
   "position": {
     "x": 251.42857142857144,
-    "y": 144.28571428571431,
+    "y": 144.2857142857143,
     "z": 1000,
     "height": 191.42857142857144,
-    "width": 272.85714285714289,
+    "width": 272.8571428571429,
     "tabOrder": 1000
   },
   "visual": {
@@ -94,6 +94,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
                 }
               }
             }
